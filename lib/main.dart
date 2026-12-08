@@ -16,12 +16,12 @@ import 'services/notificacion_service.dart';
 import 'services/supabase_service.dart';
 import 'widgets/esfera_cronometro.dart';
 
-/// Colores de marca de KronoFlow.
+/// Colores de marca de Metroman: índigo nocturno + ámbar de metrónomo.
 class _Marca {
-  static const marino = Color(0xFF1D385B);
-  static const marinoClaro = Color(0xFF2B4F7E);
-  static const marinoProfundo = Color(0xFF122740);
-  static const cian = Color(0xFF6FE3F0);
+  static const indigo = Color(0xFF2A2350);
+  static const indigoClaro = Color(0xFF4A3F8F);
+  static const indigoProfundo = Color(0xFF15112E);
+  static const ambar = Color(0xFFFFB547);
 }
 
 // ─────────────────────────── ARRANQUE ───────────────────────────
@@ -40,7 +40,7 @@ Future<void> _arrancar() async {
     } catch (e) {
       debugPrint('Error al inicializar notificaciones: $e');
     }
-    runApp(const KronoFlowApp());
+    runApp(const MetromanApp());
   } catch (e) {
     debugPrint('Error al inicializar Supabase: $e');
     runApp(_ErrorInicio(mensaje: e.toString(), onReintentar: _arrancar));
@@ -61,7 +61,7 @@ class _ErrorInicio extends StatelessWidget {
       home: Scaffold(
         body: _EstadoVacio(
           icono: Icons.cloud_off_outlined,
-          titulo: 'No se pudo iniciar KronoFlow',
+          titulo: 'No se pudo iniciar Metroman',
           texto: mensaje,
           accion: FilledButton.icon(
             onPressed: onReintentar,
@@ -78,32 +78,32 @@ class _ErrorInicio extends StatelessWidget {
 
 ThemeData _crearTema(Brightness brillo) {
   final oscuro = brillo == Brightness.dark;
-  final base = ColorScheme.fromSeed(seedColor: _Marca.marinoClaro, brightness: brillo);
+  final base = ColorScheme.fromSeed(seedColor: _Marca.indigoClaro, brightness: brillo);
 
   final esquema = oscuro
       ? base.copyWith(
-          primary: _Marca.cian,
-          onPrimary: _Marca.marino,
-          primaryContainer: const Color(0xFF24456F),
+          primary: _Marca.ambar,
+          onPrimary: _Marca.indigoProfundo,
+          primaryContainer: const Color(0xFF3A3170),
           onPrimaryContainer: Colors.white,
-          surface: const Color(0xFF0C1726),
-          surfaceContainerLow: const Color(0xFF142238),
-          surfaceContainerHighest: const Color(0xFF1D3150),
-          outlineVariant: const Color(0xFF2A4064),
+          surface: const Color(0xFF0F0C20),
+          surfaceContainerLow: const Color(0xFF191536),
+          surfaceContainerHighest: const Color(0xFF241E4A),
+          outlineVariant: const Color(0xFF383064),
         )
       : base.copyWith(
-          primary: _Marca.marino,
+          primary: _Marca.indigo,
           onPrimary: Colors.white,
-          primaryContainer: const Color(0xFFD9E5F5),
-          onPrimaryContainer: _Marca.marino,
-          surface: const Color(0xFFF2F6FB),
+          primaryContainer: const Color(0xFFE6E1F7),
+          onPrimaryContainer: _Marca.indigo,
+          surface: const Color(0xFFF6F4FB),
           surfaceContainerLow: Colors.white,
-          surfaceContainerHighest: const Color(0xFFE4EBF5),
-          outlineVariant: const Color(0xFFD3DDEB),
+          surfaceContainerHighest: const Color(0xFFECE8F7),
+          outlineVariant: const Color(0xFFDAD4EE),
         );
 
   OutlineInputBorder borde(Color color, [double ancho = 0]) => OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(18),
         borderSide: ancho == 0 ? BorderSide.none : BorderSide(color: color, width: ancho),
       );
 
@@ -115,7 +115,7 @@ ThemeData _crearTema(Brightness brillo) {
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: esquema.surfaceContainerHighest,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
       border: borde(Colors.transparent),
       enabledBorder: borde(Colors.transparent),
       focusedBorder: borde(esquema.primary, 2),
@@ -124,15 +124,15 @@ ThemeData _crearTema(Brightness brillo) {
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
-        minimumSize: const Size(0, 52),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        minimumSize: const Size(0, 54),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
       ),
     ),
     floatingActionButtonTheme: FloatingActionButtonThemeData(
-      backgroundColor: esquema.primary,
-      foregroundColor: esquema.onPrimary,
-      elevation: 3,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      backgroundColor: _Marca.ambar,
+      foregroundColor: _Marca.indigoProfundo,
+      elevation: 4,
+      shape: const StadiumBorder(),
     ),
     chipTheme: ChipThemeData(
       shape: const StadiumBorder(),
@@ -146,36 +146,36 @@ ThemeData _crearTema(Brightness brillo) {
       backgroundColor: esquema.surfaceContainerLow,
       surfaceTintColor: Colors.transparent,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(32)),
       ),
     ),
     dialogTheme: DialogThemeData(
       backgroundColor: esquema.surfaceContainerLow,
       surfaceTintColor: Colors.transparent,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
     ),
     snackBarTheme: SnackBarThemeData(
       behavior: SnackBarBehavior.floating,
-      backgroundColor: oscuro ? esquema.surfaceContainerHighest : _Marca.marinoProfundo,
+      backgroundColor: oscuro ? esquema.surfaceContainerHighest : _Marca.indigoProfundo,
       contentTextStyle: TextStyle(
         fontSize: 14.5,
         fontWeight: FontWeight.w600,
         color: oscuro ? esquema.onSurface : Colors.white,
       ),
-      actionTextColor: _Marca.cian,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      actionTextColor: _Marca.ambar,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
     ),
   );
 }
 
-class KronoFlowApp extends StatefulWidget {
-  const KronoFlowApp({super.key});
+class MetromanApp extends StatefulWidget {
+  const MetromanApp({super.key});
 
   @override
-  State<KronoFlowApp> createState() => _KronoFlowAppState();
+  State<MetromanApp> createState() => _MetromanAppState();
 }
 
-class _KronoFlowAppState extends State<KronoFlowApp> {
+class _MetromanAppState extends State<MetromanApp> {
   // Se mantiene la clave antigua para no resetear el tema de usuarios actuales.
   static const _claveTema = 'taskflow_tema';
   ThemeMode _themeMode = ThemeMode.system;
@@ -223,7 +223,7 @@ class _KronoFlowAppState extends State<KronoFlowApp> {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'KronoFlow',
+      title: 'Metroman',
       themeMode: _themeMode,
       theme: _crearTema(Brightness.light),
       darkTheme: _crearTema(Brightness.dark),
@@ -413,11 +413,11 @@ class _TaskHomePageState extends State<TaskHomePage> {
         _Grupo('Vencidas', Icons.local_fire_department_rounded, EstiloTarea.peligro, vencidas),
       if (deHoy.isNotEmpty) _Grupo('Para hoy', Icons.wb_sunny_rounded, null, deHoy),
       if (proximas.isNotEmpty)
-        _Grupo('Próximas', Icons.update_rounded, const Color(0xFF8A99AE), proximas),
+        _Grupo('Próximas', Icons.update_rounded, const Color(0xFF9A93B8), proximas),
       if (sinFecha.isNotEmpty)
-        _Grupo('Sin fecha', Icons.all_inclusive_rounded, const Color(0xFF8A99AE), sinFecha),
+        _Grupo('Sin fecha', Icons.all_inclusive_rounded, const Color(0xFF9A93B8), sinFecha),
       if (hechas.isNotEmpty)
-        _Grupo('Completadas', Icons.task_alt_rounded, const Color(0xFF8A99AE), hechas),
+        _Grupo('Completadas', Icons.task_alt_rounded, const Color(0xFF9A93B8), hechas),
     ];
   }
 
@@ -721,7 +721,7 @@ class _TaskHomePageState extends State<TaskHomePage> {
         floatingActionButton: FloatingActionButton.extended(
           onPressed: _crearTarea,
           icon: const Icon(Icons.add_rounded),
-          label: const Text('Nueva tarea', style: TextStyle(fontWeight: FontWeight.w700)),
+          label: const Text('Nueva tarea', style: TextStyle(fontWeight: FontWeight.w800)),
         ),
       ),
     );
@@ -742,11 +742,11 @@ class _TaskHomePageState extends State<TaskHomePage> {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
       child: Container(
-        height: 48,
+        height: 50,
         padding: const EdgeInsets.all(4),
         decoration: BoxDecoration(
           color: esquema.surfaceContainerHighest,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(999),
         ),
         child: Stack(
           children: [
@@ -760,7 +760,7 @@ class _TaskHomePageState extends State<TaskHomePage> {
                 child: DecoratedBox(
                   decoration: BoxDecoration(
                     color: esquema.primary,
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(999),
                   ),
                 ),
               ),
@@ -833,9 +833,9 @@ class _TaskHomePageState extends State<TaskHomePage> {
             )
           : switch (_filtro) {
               _Filtro.todas => (
-                  Icons.event_available_rounded,
-                  'Aún no tienes tareas',
-                  'Toca «Nueva tarea» para crear la primera.',
+                  Icons.music_note_rounded,
+                  'Aún no hay ritmo',
+                  'Toca «Nueva tarea» para marcar el primer pulso.',
                 ),
               _Filtro.pendientes => (
                   Icons.celebration_rounded,
@@ -987,12 +987,12 @@ class _CabeceraHome extends StatelessWidget {
     final pendientes = total - completadas;
     final progreso = total == 0 ? 0.0 : completadas / total;
     final subtitulo = total == 0
-        ? 'Crea tu primera tarea para empezar'
+        ? 'Crea tu primera tarea y marca el ritmo'
         : pendientes == 0
-            ? '¡Todo al día! Buen trabajo'
+            ? '¡Todo al día! Vas a tempo'
             : 'Tienes $pendientes ${pendientes == 1 ? 'tarea pendiente' : 'tareas pendientes'}';
 
-    const radio = BorderRadius.vertical(bottom: Radius.circular(36));
+    const radio = BorderRadius.vertical(bottom: Radius.circular(40));
 
     return Container(
       width: double.infinity,
@@ -1000,7 +1000,7 @@ class _CabeceraHome extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [_Marca.marinoProfundo, _Marca.marino, _Marca.marinoClaro],
+          colors: [_Marca.indigoProfundo, _Marca.indigo, _Marca.indigoClaro],
           stops: [0, 0.55, 1],
         ),
         borderRadius: radio,
@@ -1009,7 +1009,7 @@ class _CabeceraHome extends StatelessWidget {
         borderRadius: radio,
         child: Stack(
           children: [
-            const Positioned.fill(child: CustomPaint(painter: _FondoOndasPainter())),
+            const Positioned.fill(child: CustomPaint(painter: _FondoRitmoPainter())),
             SafeArea(
               bottom: false,
               child: Padding(
@@ -1019,15 +1019,15 @@ class _CabeceraHome extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        const Icon(Icons.timelapse_rounded, color: _Marca.cian, size: 26),
+                        const _LogoMetronomo(tamano: 30),
                         const SizedBox(width: 8),
                         const Text(
-                          'KronoFlow',
+                          'Metroman',
                           style: TextStyle(
-                            fontSize: 21,
-                            fontWeight: FontWeight.w800,
+                            fontSize: 22,
+                            fontWeight: FontWeight.w900,
                             color: Colors.white,
-                            letterSpacing: -0.3,
+                            letterSpacing: -0.5,
                           ),
                         ),
                         const Spacer(),
@@ -1069,16 +1069,16 @@ class _CabeceraHome extends StatelessWidget {
                                 fit: BoxFit.scaleDown,
                                 alignment: Alignment.centerLeft,
                                 child: Text(
-                                nombre,
-                                maxLines: 1,
-                                style: const TextStyle(
-                                  fontSize: 30,
-                                  height: 1.1,
-                                  fontWeight: FontWeight.w800,
-                                  color: Colors.white,
-                                  letterSpacing: -0.8,
+                                  nombre,
+                                  maxLines: 1,
+                                  style: const TextStyle(
+                                    fontSize: 30,
+                                    height: 1.1,
+                                    fontWeight: FontWeight.w800,
+                                    color: Colors.white,
+                                    letterSpacing: -0.8,
+                                  ),
                                 ),
-                              ),
                               ),
                               const SizedBox(height: 8),
                               Text(
@@ -1199,7 +1199,7 @@ class _Cronometro extends StatelessWidget {
                 ? const Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.check_rounded, color: _Marca.cian, size: 38),
+                      Icon(Icons.check_rounded, color: _Marca.ambar, size: 38),
                       SizedBox(height: 2),
                       Text(
                         'Todo hecho',
@@ -1240,9 +1240,67 @@ class _Cronometro extends StatelessWidget {
   }
 }
 
-/// Ondas que nacen de la esfera, con un halo cian muy suave detrás.
-class _FondoOndasPainter extends CustomPainter {
-  const _FondoOndasPainter();
+/// Logo de Metroman: un metrónomo con su péndulo en ámbar.
+class _LogoMetronomo extends StatelessWidget {
+  final double tamano;
+  const _LogoMetronomo({required this.tamano});
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomPaint(
+      size: Size.square(tamano),
+      painter: const _LogoMetronomoPainter(),
+    );
+  }
+}
+
+class _LogoMetronomoPainter extends CustomPainter {
+  const _LogoMetronomoPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width, h = size.height;
+
+    final cuerpo = Path()
+      ..moveTo(w * 0.22, h * 0.94)
+      ..lineTo(w * 0.78, h * 0.94)
+      ..lineTo(w * 0.60, h * 0.08)
+      ..lineTo(w * 0.40, h * 0.08)
+      ..close();
+
+    canvas.drawPath(
+      cuerpo,
+      Paint()
+        ..color = Colors.white
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = w * 0.08
+        ..strokeJoin = StrokeJoin.round,
+    );
+
+    final base = Offset(w * 0.5, h * 0.80);
+    final punta = Offset(w * 0.68, h * 0.20);
+    canvas.drawLine(
+      base,
+      punta,
+      Paint()
+        ..color = _Marca.ambar
+        ..strokeWidth = w * 0.07
+        ..strokeCap = StrokeCap.round,
+    );
+    canvas.drawCircle(
+      Offset.lerp(base, punta, 0.62)!,
+      w * 0.09,
+      Paint()..color = _Marca.ambar,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_LogoMetronomoPainter old) => false;
+}
+
+/// Ondas de ritmo que nacen de la esfera, con marcas de compás y un halo ámbar.
+class _FondoRitmoPainter extends CustomPainter {
+  const _FondoRitmoPainter();
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -1255,8 +1313,8 @@ class _FondoOndasPainter extends CustomPainter {
       Paint()
         ..shader = RadialGradient(
           colors: [
-            _Marca.cian.withValues(alpha: 0.16),
-            _Marca.cian.withValues(alpha: 0),
+            _Marca.ambar.withValues(alpha: 0.18),
+            _Marca.ambar.withValues(alpha: 0),
           ],
         ).createShader(Rect.fromCircle(center: centro, radius: 170)),
     );
@@ -1269,10 +1327,23 @@ class _FondoOndasPainter extends CustomPainter {
       pincel.color = Colors.white.withValues(alpha: 0.075 - i * 0.01);
       canvas.drawCircle(centro, 62.0 * i, pincel);
     }
+
+    // Marcas de compás sobre el segundo anillo, como la escala de un metrónomo.
+    final marca = Paint()
+      ..color = _Marca.ambar.withValues(alpha: 0.35)
+      ..strokeWidth = 1.6
+      ..strokeCap = StrokeCap.round;
+    const pasos = 36;
+    for (var i = 0; i < pasos; i++) {
+      final a = (i / pasos) * math.pi * 2;
+      final largo = i % 3 == 0 ? 9.0 : 4.5;
+      final dir = Offset(math.cos(a), math.sin(a));
+      canvas.drawLine(centro + dir * 124, centro + dir * (124 + largo), marca);
+    }
   }
 
   @override
-  bool shouldRepaint(_FondoOndasPainter old) => false;
+  bool shouldRepaint(_FondoRitmoPainter old) => false;
 }
 
 // ─────────────────────────── LISTA DE TAREAS ───────────────────────────
@@ -1347,10 +1418,10 @@ class _CeldaDia extends StatelessWidget {
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 220),
           curve: Curves.easeOut,
-          height: 72,
+          height: 74,
           decoration: BoxDecoration(
             color: sel ? esquema.primary : esquema.surfaceContainerLow,
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(999),
             border: Border.all(
               color: sel
                   ? esquema.primary
@@ -1465,11 +1536,11 @@ class _BloqueTareas extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: esquema.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(28),
         border: Border.all(color: esquema.outlineVariant.withValues(alpha: 0.6)),
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(23),
+        borderRadius: BorderRadius.circular(27),
         child: Material(
           color: Colors.transparent,
           child: Column(
@@ -1616,7 +1687,7 @@ class _FilaTarea extends StatelessWidget {
                     tooltip: 'Enfocar',
                     onPressed: onEnfocar,
                     style: IconButton.styleFrom(
-                      backgroundColor: esquema.primary.withValues(alpha: 0.1),
+                      backgroundColor: esquema.primary.withValues(alpha: 0.12),
                       foregroundColor: esquema.primary,
                       minimumSize: const Size(36, 36),
                       padding: EdgeInsets.zero,
@@ -1740,7 +1811,7 @@ class _EstadoVacio extends StatelessWidget {
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                border: Border.all(color: esquema.primary.withValues(alpha: 0.1), width: 1.5),
+                border: Border.all(color: esquema.primary.withValues(alpha: 0.12), width: 1.5),
               ),
               child: Container(
                 width: 100,
@@ -1748,7 +1819,7 @@ class _EstadoVacio extends StatelessWidget {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: esquema.primary.withValues(alpha: 0.1),
-                  border: Border.all(color: esquema.primary.withValues(alpha: 0.2)),
+                  border: Border.all(color: esquema.primary.withValues(alpha: 0.22)),
                 ),
                 child: Icon(icono, size: 44, color: esquema.primary),
               ),
@@ -1998,7 +2069,7 @@ class _OpcionPrioridad extends StatelessWidget {
             color: seleccionada
                 ? estilo.color.withValues(alpha: 0.16)
                 : esquema.surfaceContainerHighest,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(18),
             border: Border.all(
               color: seleccionada ? estilo.color : Colors.transparent,
               width: 1.8,
